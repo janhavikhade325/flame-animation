@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Diya Flame Animation</title>
+
+<style>
+/* ===== Page Background ===== */
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg,#050b1a,#020617);
+}
+
+/* ===== Container ===== */
+.diya-container{
+  position:relative;
+  width:260px;
+  height:420px;
+}
+
+/* ===== Flame Outer ===== */
+.flame-red{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:200px;
+  height:320px;
+  background:#ef4444;
+  clip-path: polygon(
+    50% 0%,
+    62% 10%,
+    78% 30%,
+    85% 50%,
+    70% 70%,
+    58% 85%,
+    50% 100%,
+    42% 85%,
+    30% 70%,
+    15% 50%,
+    22% 30%,
+    38% 10%
+  );
+  animation:flicker 1.5s infinite ease-in-out;
+}
+
+/* ===== Flame Middle ===== */
+.flame-orange{
+  position:absolute;
+  top:40px;
+  left:50%;
+  transform:translateX(-50%);
+  width:120px;
+  height:220px;
+  background:#fb923c;
+  clip-path: polygon(
+    50% 0%,
+    65% 18%,
+    80% 38%,
+    65% 65%,
+    50% 100%,
+    35% 65%,
+    20% 38%,
+    35% 18%
+  );
+  animation:flicker 1.2s infinite ease-in-out;
+}
+
+/* ===== Flame Inner ===== */
+.flame-yellow{
+  position:absolute;
+  top:80px;
+  left:50%;
+  transform:translateX(-50%);
+  width:70px;
+  height:160px;
+  background:#fde047;
+  clip-path: polygon(
+    50% 0%,
+    68% 25%,
+    62% 55%,
+    50% 100%,
+    38% 55%,
+    32% 25%
+  );
+  animation:flicker 1s infinite ease-in-out;
+}
+
+/* ===== Wick ===== */
+.wick{
+  position:absolute;
+  top:240px;
+  left:50%;
+  transform:translateX(-50%);
+  width:6px;
+  height:30px;
+  background:#1f2937;
+  border-radius:4px;
+}
+
+/* ===== Diya Bowl ===== */
+.diya{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:240px;
+  height:120px;
+  background:linear-gradient(180deg,#b45309,#78350f);
+  border-radius:0 0 140px 140px;
+}
+
+/* ===== Diya Inner ===== */
+.diya::before{
+  content:"";
+  position:absolute;
+  top:20px;
+  left:20px;
+  width:200px;
+  height:80px;
+  background:#92400e;
+  border-radius:0 0 120px 120px;
+}
+
+/* ===== Animation ===== */
+@keyframes flicker{
+  0%{
+    transform:translateX(-50%) scale(1) rotate(0deg);
+  }
+  50%{
+    transform:translateX(-50%) scale(0.96) rotate(-1deg);
+  }
+  100%{
+    transform:translateX(-50%) scale(1) rotate(1deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="diya-container">
+  <div class="flame-red"></div>
+  <div class="flame-orange"></div>
+  <div class="flame-yellow"></div>
+  <div class="wick"></div>
+  <div class="diya"></div>
+</div>
+
+</body>
+</html>
